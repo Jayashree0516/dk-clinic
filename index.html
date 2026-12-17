@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DK Dental provides modern, compassionate dental care for healthy, confident smiles.">
+  <title>DK Dental | Advanced Dental Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-950:#082b59;
+      --blue-900:#0b3d78;
+      --blue-700:#1264ad;
+      --blue-600:#1677c5;
+      --blue-500:#2695df;
+      --blue-100:#eaf5fc;
+      --blue-50:#f5fafe;
+      --ink:#17263a;
+      --muted:#66758a;
+      --line:#dfe8f1;
+      --white:#fff;
+      --shadow:0 18px 50px rgba(27,84,139,.12);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:"DM Sans",sans-serif; color:var(--ink); background:var(--white); }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+    h1,h2,h3,p { margin-top:0; }
+    h1,h2,h3,.brand { font-family:"Manrope",sans-serif; }
+    .container { width:min(1180px, calc(100% - 40px)); margin-inline:auto; }
+    .topbar { display:none; background:var(--blue-950); color:#dceaff; font-size:13px; }
+    .topbar .container { height:38px; display:flex; align-items:center; justify-content:space-between; }
+    .topbar-group { display:flex; align-items:center; gap:22px; }
+    .topbar a { display:flex; align-items:center; gap:7px; }
+    .topbar svg { width:14px; height:14px; }
+
+    .header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.96); border-bottom:1px solid rgba(223,232,241,.8); backdrop-filter:blur(12px); }
+    .nav { position:relative; height:82px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:11px; color:var(--blue-950); font-size:24px; font-weight:800; letter-spacing:-1px; }
+    .brand-mark { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:var(--blue-600); color:white; box-shadow:0 8px 20px rgba(22,119,197,.24); }
+    .brand-mark svg { width:25px; height:25px; }
+    .nav-links { display:flex; align-items:center; gap:clamp(12px,1.35vw,18px); font-size:14px; font-weight:600; }
+    .nav-links a { transition:.2s; }
+    .nav-links a:hover { color:var(--blue-600); }
+    .nav-links a:focus-visible,.nav-cta:focus-visible,.menu-btn:focus-visible { outline:3px solid rgba(38,149,223,.45); outline-offset:3px; }
+    .services-nav-item { position:static; display:flex; align-items:center; gap:5px; }
+    .services-nav-link { display:inline-flex; align-items:center; gap:7px; }
+    .services-mega-menu { position:absolute; top:calc(100% - 1px); left:50%; z-index:60; display:none; width:min(1350px,calc(100vw - 40px)); padding:20px; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px 18px; border:1px solid #e8eef4; border-radius:0 0 14px 14px; background:#f8fbfd; box-shadow:0 22px 44px rgba(8,43,89,.14); transform:translateX(-50%); }
+    .services-nav-item:hover .services-mega-menu,.services-nav-item:focus-within .services-mega-menu { display:grid; }
+    .services-mega-column { display:grid; align-content:start; gap:4px; }
+    .services-mega-menu a { min-height:48px; display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:8px; color:#26384d; font-size:15px; font-weight:500; line-height:1.35; transition:background .18s,color .18s; }
+    .services-mega-menu a:hover,.services-mega-menu a:focus-visible { background:#eaf5fc; color:var(--blue-700); }
+    .services-mega-menu svg { width:19px; height:19px; flex:none; color:var(--blue-700); }
+    .nav-cta { height:46px; padding:0 18px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:8px; background:var(--blue-600); color:white; font-weight:700; box-shadow:0 8px 22px rgba(22,119,197,.19); }
+    .nav-cta svg { width:17px; height:17px; }
+    .menu-btn { display:none; width:44px; height:44px; border:0; border-radius:8px; background:var(--blue-50); color:var(--blue-950); }
+
+    .hero { position:relative; height:680px; padding:0; overflow:hidden; background:linear-gradient(105deg,#f8fbfd 0%,#f2f8fd 60%,#edf5fb 100%); }
+    .hero::after { content:""; position:absolute; right:-120px; bottom:-230px; width:610px; height:610px; border-radius:50%; background:rgba(38,149,223,.035); pointer-events:none; }
+    .hero-carousel { position:relative; z-index:2; height:100%; }
+    .hero-slide { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; opacity:0; visibility:hidden; transform:translateX(20px); transition:opacity .7s ease,transform .7s ease; }
+    .hero-slide.is-active { opacity:1; visibility:visible; transform:translateX(0); }
+    .hero-copy { max-width:640px; padding:30px 0; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; margin-bottom:18px; color:var(--blue-700); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:34px; height:1px; background:var(--blue-500); }
+    .hero h1 { max-width:700px; margin-bottom:24px; color:var(--blue-700); font-family:"Manrope",sans-serif; font-size:clamp(58px,6.1vw,88px); font-weight:800; line-height:.98; letter-spacing:.025em; text-transform:uppercase; }
+    .hero-copy > p { max-width:580px; margin-bottom:30px; color:#26384d; font-size:clamp(18px,1.7vw,24px); line-height:1.45; }
+    .hero-actions { display:flex; gap:12px; align-items:center; }
+    .button { height:54px; padding:0 23px; display:inline-flex; align-items:center; justify-content:center; gap:9px; border:0; border-radius:8px; font-weight:700; cursor:pointer; transition:.2s; }
+    .button-primary { background:var(--blue-600); color:white; box-shadow:0 12px 28px rgba(22,119,197,.22); }
+    .button-primary:hover { background:var(--blue-700); transform:translateY(-2px); }
+    .button-outline { background:white; color:var(--blue-900); border:1px solid var(--line); }
+    .hero-image { width:100%; height:520px; overflow:hidden; border-radius:18px; background:var(--blue-100); box-shadow:0 28px 70px rgba(12,61,120,.14); }
+    .hero-image img { width:100%; height:100%; object-fit:cover; }
+    .hero-slide:nth-child(2) .hero-image img { object-position:center 42%; }
+    .hero-slide:nth-child(3) .hero-image img { object-position:center 50%; }
+    .hero-slide:nth-child(4) .hero-image img { object-position:center 40%; }
+    .hero-progress { position:absolute; z-index:3; left:50%; bottom:22px; display:flex; gap:8px; transform:translateX(-50%); }
+    .hero-progress span { width:32px; height:3px; border-radius:4px; background:#bdd4e8; }
+    .hero-progress span.is-active { background:var(--blue-600); }
+
+    section { padding:92px 0; }
+    .section-heading { max-width:650px; margin-bottom:42px; }
+    .section-heading.center { margin-inline:auto; text-align:center; }
+    .section-heading.center .eyebrow::before { display:none; }
+    .section-heading h2 { margin-bottom:14px; color:var(--blue-950); font-size:42px; line-height:1.15; letter-spacing:-1.8px; }
+    .services .section-heading h2 { color:var(--blue-700); font-size:clamp(35px,4.2vw,50px); font-weight:800; letter-spacing:-2px; }
+    .section-heading p { color:var(--muted); line-height:1.7; }
+
+    .clinic-intro { background:#fff; }
+    .clinic-intro-grid { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:52px; }
+    .principles { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+    .principle h2,.core-values h2 { margin-bottom:14px; color:var(--blue-600); font-family:"DM Sans",sans-serif; font-size:25px; font-weight:700; letter-spacing:.015em; }
+    .principle p { margin:0; color:var(--ink); font-size:16px; line-height:1.75; }
+    .core-values { margin-top:26px; }
+    .value-list { display:grid; gap:20px; }
+    .value-list p { margin:0; color:var(--ink); font-size:15px; line-height:1.7; }
+    .value-list strong { color:var(--blue-600); }
+    .clinic-stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .clinic-stat { min-height:220px; padding:24px 16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; border:1px solid #e7eef7; border-radius:26px; background:#fff; box-shadow:0 10px 24px rgba(17,45,77,.15); }
+    .clinic-stat strong { margin-bottom:18px; color:var(--blue-600); font-family:"Manrope",sans-serif; font-size:44px; line-height:1; letter-spacing:-1.5px; }
+    .clinic-stat span { max-width:155px; color:#3e5068; font-size:20px; font-weight:700; line-height:1.35; }
+
+    .dental-process { background:var(--blue-50); }
+    .process-grid { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:64px; align-items:start; }
+    .process-copy { padding-top:14px; }
+    .process-copy h2 { margin-bottom:20px; color:var(--ink); font-size:clamp(36px,4.2vw,48px); line-height:1.12; letter-spacing:-1.8px; }
+    .process-copy > p { max-width:560px; margin-bottom:28px; color:#3e5068; font-size:17px; line-height:1.75; }
+    .process-list { position:relative; display:grid; gap:38px; margin:0; padding:0; list-style:none; }
+    .process-list::before { content:""; position:absolute; top:48px; bottom:48px; left:49px; width:2px; background:#c9e2f4; }
+    .process-step { position:relative; display:grid; grid-template-columns:100px minmax(0,1fr); align-items:start; gap:28px; }
+    .process-icon { position:relative; z-index:1; width:100px; height:100px; display:grid; place-items:center; border:1px solid #a9cce6; border-radius:28px; background:white; }
+    .process-icon img { width:68px; height:68px; object-fit:contain; }
+    .process-number { position:absolute; top:-10px; right:-10px; width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:var(--blue-700); color:white; font-size:16px; font-weight:700; }
+    .process-step h3 { margin:0 0 12px; color:var(--ink); font-size:22px; line-height:1.3; }
+    .process-step p { margin:0; color:#3e5068; font-size:16px; line-height:1.75; }
+
+    .services { background:#fff; }
+    .service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+    .service-card { min-height:370px; padding:52px 50px; border:1px solid #e8edf2; border-radius:7px; background:#fff; transition:border-color .2s,box-shadow .2s,transform .2s; }
+    .service-card:hover { transform:translateY(-3px); border-color:#bfd9ee; box-shadow:0 12px 32px rgba(17,70,120,.08); }
+    .service-icon { width:40px; height:40px; margin-bottom:20px; display:block; color:var(--blue-600); }
+    .service-icon svg { width:38px; height:38px; }
+    .service-card h3 { margin-bottom:4px; color:#151a20; font-size:20px; line-height:1.3; }
+    .service-card p { margin-bottom:0; color:#70777f; font-size:13px; line-height:1.95; }
+    .service-link { display:inline-block; margin-top:18px; color:var(--blue-600); font-size:13px; font-weight:700; }
+    .service-card:hover .service-link { color:var(--blue-900); }
+    .service-card:focus-visible { outline:3px solid rgba(38,149,223,.35); outline-offset:3px; }
+    .text-link { color:var(--blue-600); font-size:14px; font-weight:700; }
+
+    .appointment { background:linear-gradient(135deg,var(--blue-950),var(--blue-700)); color:white; }
+    .appointment-grid { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:60px; align-items:center; }
+    .appointment .eyebrow { color:#a9d8f7; }
+    .appointment h2 { margin-bottom:18px; font-size:42px; line-height:1.12; letter-spacing:-1.8px; }
+    .appointment-copy > p { color:#c8dcf0; line-height:1.75; }
+    .contact-lines { display:grid; gap:12px; margin-top:26px; }
+    .contact-line { display:flex; align-items:center; gap:11px; color:#eaf5fc; font-size:14px; }
+    .contact-line b { width:36px; height:36px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.18); border-radius:50%; }
+    .contact-line svg { width:16px; height:16px; }
+    .appointment-form { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:30px; border-radius:16px; background:white; box-shadow:0 24px 60px rgba(3,31,67,.22); }
+    .field { display:flex; flex-direction:column; gap:7px; }
+    .field.full { grid-column:1/-1; }
+    .field label { color:var(--ink); font-size:12px; font-weight:700; }
+    .field input,.field select,.field textarea { width:100%; border:1px solid var(--line); border-radius:7px; background:#fbfdff; color:var(--ink); font-family:inherit; outline:none; }
+    .field input,.field select { height:48px; padding:0 13px; }
+    .field textarea { height:78px; resize:none; padding:12px 13px; }
+    .field input:focus,.field select:focus,.field textarea:focus { border-color:var(--blue-500); box-shadow:0 0 0 3px rgba(38,149,223,.1); }
+    .appointment-form .button { grid-column:1/-1; margin-top:4px; }
+
+    .testimonials { background:white; }
+    .testimonial-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .testimonial { padding:26px; border:1px solid var(--line); border-radius:14px; }
+    .quote { color:var(--blue-600); font-family:Georgia,serif; font-size:46px; line-height:.7; }
+    .testimonial p { min-height:96px; color:var(--muted); line-height:1.65; font-size:14px; }
+    .person { display:flex; align-items:center; gap:11px; }
+    .avatar { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:var(--blue-100); color:var(--blue-700); font-weight:800; }
+    .person strong { display:block; color:var(--blue-950); font-size:14px; }
+    .person span { color:#9aa6b5; font-size:12px; }
+
+    footer { padding:54px 0 22px; background:#061f40; color:#c7d7e8; }
+    .footer-grid { display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:50px; padding-bottom:42px; }
+    footer .brand { color:white; }
+    footer p { max-width:380px; margin-top:16px; line-height:1.7; font-size:14px; }
+    footer h3 { color:white; font-size:16px; margin-bottom:16px; }
+    footer ul { margin:0; padding:0; list-style:none; display:grid; gap:10px; font-size:14px; }
+    footer a { transition:color .2s; }
+    footer a:hover,footer a:focus-visible { color:white; }
+    .footer-bottom { min-height:54px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(255,255,255,.1); font-size:12px; }
+
+    .toast { position:fixed; right:20px; bottom:20px; z-index:100; max-width:360px; padding:16px 18px; border-radius:10px; background:var(--blue-950); color:white; box-shadow:var(--shadow); transform:translateY(100px); opacity:0; transition:.3s; }
+    .toast.show { transform:translateY(0); opacity:1; }
+
+    @media (max-width:900px) {
+      .topbar { display:none; }
+      .nav { height:72px; }
+      .services-mega-menu { display:none !important; }
+      .services-nav-item { display:block; }
+      .menu-btn { display:grid; place-items:center; }
+      .nav-links { position:absolute; top:72px; left:20px; right:20px; display:none; flex-direction:column; align-items:stretch; gap:0; padding:10px; border:1px solid var(--line); border-radius:12px; background:white; box-shadow:var(--shadow); }
+      .nav-links.open { display:flex; }
+      .nav-links a { padding:13px 12px; }
+      .nav-links .nav-cta { margin-top:8px; }
+      .hero { height:600px; }
+      .hero-slide { gap:24px; }
+      .hero h1 { font-size:clamp(46px,6vw,64px); }
+      .hero-image { height:440px; }
+      .service-grid { grid-template-columns:1fr 1fr; }
+      .service-card { min-height:320px; padding:36px 32px; }
+      .clinic-intro-grid { grid-template-columns:1fr; gap:36px; }
+      .clinic-stat { min-height:190px; }
+      .process-grid { grid-template-columns:1fr; gap:42px; }
+      .process-copy { max-width:680px; padding-top:0; }
+      .appointment-grid { grid-template-columns:1fr 1.25fr; gap:30px; }
+    }
+    @media (max-width:680px) {
+      .container { width:min(100% - 28px,1180px); }
+      .brand { font-size:20px; }
+      .brand-mark { width:39px; height:39px; }
+      .hero { height:760px; }
+      .hero-slide { grid-template-columns:1fr; grid-template-rows:auto auto; align-content:center; gap:22px; padding:24px 0 30px; }
+      .hero-copy { padding:0; text-align:left; }
+      .hero h1 { max-width:540px; margin-bottom:14px; font-size:clamp(42px,11vw,56px); letter-spacing:.015em; }
+      .hero-copy .eyebrow { margin-bottom:12px; }
+      .hero-copy > p { margin-bottom:18px; font-size:17px; }
+      .hero-actions { justify-content:flex-start; }
+      .hero-image { height:300px; border-radius:14px; }
+      .hero-progress { bottom:14px; }
+      .hero-progress span { width:26px; }
+      section { padding:68px 0; }
+      .section-heading h2,.about-copy h2,.appointment h2 { font-size:34px; }
+      .service-grid { grid-template-columns:1fr; }
+      .service-card { min-height:auto; padding:30px 26px; }
+      .principles { gap:22px 14px; }
+      .principle h2,.core-values h2 { font-size:21px; }
+      .principle p { font-size:14px; }
+      .clinic-stat-grid { grid-template-columns:1fr 1fr; gap:14px; }
+      .clinic-stat { min-height:150px; border-radius:18px; }
+      .clinic-stat strong { margin-bottom:12px; font-size:36px; }
+      .clinic-stat span { font-size:16px; }
+      .process-list { gap:28px; }
+      .process-list::before { top:38px; bottom:38px; left:38px; }
+      .process-step { grid-template-columns:78px minmax(0,1fr); gap:20px; }
+      .process-icon { width:78px; height:78px; border-radius:22px; }
+      .process-icon img { width:54px; height:54px; }
+      .process-step h3 { margin-bottom:8px; font-size:18px; }
+      .process-step p { font-size:14px; }
+      .appointment-grid { grid-template-columns:1fr; }
+      .appointment-form { grid-template-columns:1fr; padding:20px; }
+      .field.full,.appointment-form .button { grid-column:auto; }
+      .testimonial-grid { grid-template-columns:1fr; }
+      .testimonial p { min-height:auto; }
+      .footer-grid { grid-template-columns:1fr; gap:30px; }
+      .footer-bottom { align-items:flex-start; flex-direction:column; justify-content:center; gap:5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-group">
+        <a href="tel:+910000000000">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.3 1.73.51 2.63.63A2 2 0 0 1 22 16.92z"/></svg>
+          +91 00000 00000
+        </a>
+        <a href="mailto:care@dkdental.in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          care@dkdental.in
+        </a>
+      </div>
+      <div>Mon - Sat: 9:00 AM - 7:00 PM</div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="DK Dental home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.7 3.5c1.4 0 2.2.7 4.3.7s2.9-.7 4.3-.7c2.7 0 4.7 2.2 4.7 5.2 0 2.6-1.1 4.4-2.1 6.2-.8 1.5-1.2 5.1-3.1 5.1-1.4 0-1.6-2.3-2-4-.3-1.4-.7-2.5-1.8-2.5s-1.5 1.1-1.8 2.5c-.4 1.7-.6 4-2 4-1.9 0-2.3-3.6-3.1-5.1-1-1.8-2.1-3.6-2.1-6.2 0-3 2-5.2 4.7-5.2z"/><path d="M9 7.5c1.8 1 4.2 1 6 0"/></svg>
+        </span>
+        DK DENTAL
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="doctors.html">Our Clinic</a>
+        <div class="services-nav-item">
+          <a class="services-nav-link" href="services.html">Services</a>
+          <div class="services-mega-menu" id="servicesMegaMenu" role="group" aria-label="Dental services">
+            <div class="services-mega-column">
+              <a href="services.html#catalog-dental-implant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 3.5c1.5 0 2.4.7 4.5.7s3-.7 4.5-.7c2.6 0 4.5 2.2 4.5 5 0 2.7-1.2 4.6-2.2 6.4-.8 1.6-1.1 5.2-3 5.2-1.5 0-1.6-2.7-2-4.3-.3-1.3-.8-2.2-1.8-2.2s-1.5.9-1.8 2.2c-.4 1.6-.5 4.3-2 4.3-1.9 0-2.2-3.6-3-5.2C4.2 13.1 3 11.2 3 8.5c0-2.8 1.9-5 4.5-5z"/></svg>Dental Implant</a>
+              <a href="services.html#catalog-full-mouth-rehabilitation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8c2-3 14-3 16 0M5 10v5m3-5v6m4-6v6m4-6v6m3-6v5M4 17c3 2 13 2 16 0"/></svg>Full Mouth Rehabilitation</a>
+              <a href="services.html#catalog-orthodontic-treatments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14v10H5zM8 7v10m4-10v10m4-10v10M5 12h14"/></svg>Orthodontic Treatments</a>
+              <a href="services.html#catalog-invisible-braces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 3.5c1.5 0 2.4.7 4.5.7s3-.7 4.5-.7c2.6 0 4.5 2.2 4.5 5 0 2.7-1.2 4.6-2.2 6.4-.8 1.6-1.1 5.2-3 5.2-1.5 0-1.6-2.7-2-4.3-.3-1.3-.8-2.2-1.8-2.2s-1.5.9-1.8 2.2c-.4 1.6-.5 4.3-2 4.3-1.9 0-2.2-3.6-3-5.2C4.2 13.1 3 11.2 3 8.5c0-2.8 1.9-5 4.5-5z"/></svg>Invisible Braces</a>
+            </div>
+            <div class="services-mega-column">
+              <a href="services.html#catalog-root-canal-treatment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 3.5c1.5 0 2.4.7 4.5.7s3-.7 4.5-.7c2.6 0 4.5 2.2 4.5 5 0 2.7-1.2 4.6-2.2 6.4-.8 1.6-1.1 5.2-3 5.2-1.5 0-1.6-2.7-2-4.3-.3-1.3-.8-2.2-1.8-2.2s-1.5.9-1.8 2.2c-.4 1.6-.5 4.3-2 4.3-1.9 0-2.2-3.6-3-5.2C4.2 13.1 3 11.2 3 8.5c0-2.8 1.9-5 4.5-5z"/></svg>Root Canal Treatment</a>
+              <a href="services.html#catalog-crowns-bridges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18V8l4-3 4 3v10M12 18V8l4-3 4 3v10M7 12h2m6 0h2"/></svg>Crowns &amp; Bridges</a>
+              <a href="services.html#catalog-dentures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M8 9v6m4-6v6m4-6v6"/></svg>Dentures</a>
+              <a href="services.html#catalog-laser-gum-therapy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14c2-5 14-5 16 0M7 18c3-3 7-3 10 0M12 3v5m-3-3 3 3 3-3"/></svg>Laser Gum Therapy</a>
+            </div>
+            <div class="services-mega-column">
+              <a href="services.html#catalog-maxillofacial-surgery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h10l3 5-2 8-6 5-6-5-2-8 3-5zM9 10h.01M15 10h.01M9 14c2 2 4 2 6 0"/></svg>Maxillofacial Surgery</a>
+              <a href="services.html#catalog-wisdom-tooth-removal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 3.5c1.5 0 2.4.7 4.5.7s3-.7 4.5-.7c2.6 0 4.5 2.2 4.5 5 0 2.7-1.2 4.6-2.2 6.4-.8 1.6-1.1 5.2-3 5.2-1.5 0-1.6-2.7-2-4.3-.3-1.3-.8-2.2-1.8-2.2s-1.5.9-1.8 2.2c-.4 1.6-.5 4.3-2 4.3-1.9 0-2.2-3.6-3-5.2C4.2 13.1 3 11.2 3 8.5c0-2.8 1.9-5 4.5-5z"/></svg>Wisdom Tooth Removal</a>
+              <a href="services.html#catalog-cosmetic-dentistry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 13c2-5 14-5 16 0M7 17c3-2 7-2 10 0M9 10h.01M15 10h.01"/></svg>Cosmetic Dentistry</a>
+              <a href="services.html#catalog-smile-designing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 13c2-5 14-5 16 0M7 17c3 3 7 3 10 0M8 10h.01M16 10h.01"/></svg>Smile Designing</a>
+            </div>
+            <div class="services-mega-column">
+              <a href="services.html#catalog-tooth-coloured-fillings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 3.5c1.5 0 2.4.7 4.5.7s3-.7 4.5-.7c2.6 0 4.5 2.2 4.5 5 0 2.7-1.2 4.6-2.2 6.4-.8 1.6-1.1 5.2-3 5.2-1.5 0-1.6-2.7-2-4.3-.3-1.3-.8-2.2-1.8-2.2s-1.5.9-1.8 2.2c-.4 1.6-.5 4.3-2 4.3-1.9 0-2.2-3.6-3-5.2C4.2 13.1 3 11.2 3 8.5c0-2.8 1.9-5 4.5-5z"/></svg>Tooth-Coloured Fillings</a>
+              <a href="services.html#catalog-kids-dentistry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 3.5c1.5 0 2.4.7 4.5.7s3-.7 4.5-.7c2.6 0 4.5 2.2 4.5 5 0 2.7-1.2 4.6-2.2 6.4-.8 1.6-1.1 5.2-3 5.2-1.5 0-1.6-2.7-2-4.3-.3-1.3-.8-2.2-1.8-2.2s-1.5.9-1.8 2.2c-.4 1.6-.5 4.3-2 4.3-1.9 0-2.2-3.6-3-5.2C4.2 13.1 3 11.2 3 8.5c0-2.8 1.9-5 4.5-5z"/></svg>Kids Dentistry</a>
+              <a href="services.html#catalog-sleep-dentistry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 3a8 8 0 1 0 5 13A9 9 0 0 1 16 3zM6 5v4m-2-2h4m10 7v4m-2-2h4"/></svg>Sleep Dentistry</a>
+              <a href="services.html#catalog-in-house-dental-lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6M8 10h.01M12 10h.01M16 10h.01"/></svg>In-house Dental Lab</a>
+            </div>
+          </div>
+        </div>
+        <a href="blogs.html">Blogs</a>
+        <a href="contact.html#appointment">Contact Us</a>
+        <a href="contact.html#appointment" class="nav-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          Book an Appointment
+        </a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-carousel" aria-label="DK Dental highlights">
+        <article class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false">
+          <div class="hero-copy">
+            <span class="eyebrow">Care you can smile about</span>
+            <h1>Expert<br>Dentists</h1>
+            <p>Experienced professionals. Care built around your smile.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#appointment">Book an Appointment</a></div>
+          </div>
+          <div class="hero-image"><img src="assets/female-dental-professional.png" alt="Smiling female dental professional holding a dental model"></div>
+        </article>
+        <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+          <div class="hero-copy">
+            <span class="eyebrow">Care on your schedule</span>
+            <h1>Flexible<br>Hours</h1>
+            <p>Easy scheduling and appointment times that fit your day.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#appointment">Book an Appointment</a></div>
+          </div>
+          <div class="hero-image"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85" alt="Bright, modern dental clinic ready for appointments"></div>
+        </article>
+        <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+          <div class="hero-copy">
+            <span class="eyebrow">Your wellbeing comes first</span>
+            <h1>Safe &amp;<br>Hygienic</h1>
+            <p>Strict hygiene and safety standards at every visit, so you can feel confident in your care.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#appointment">Book an Appointment</a></div>
+          </div>
+          <div class="hero-image"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=85" alt="Dentist providing careful treatment in a clean clinic"></div>
+        </article>
+        <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+          <div class="hero-copy">
+            <span class="eyebrow">A more personal dental visit</span>
+            <h1>Patient-<br>First Care</h1>
+            <p>Thoughtful, comfortable care from your first conversation to your healthy smile.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#appointment">Book an Appointment</a></div>
+          </div>
+          <div class="hero-image"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=85" alt="Dentist speaking with a patient about their care"></div>
+        </article>
+        <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+          <div class="hero-copy">
+            <span class="eyebrow">Comfort at every step</span>
+            <h1>Gentle &amp;<br>Painless Care</h1>
+            <p>Comfort-focused treatment and a gentle touch to help you feel at ease throughout your visit.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#appointment">Book an Appointment</a></div>
+          </div>
+          <div class="hero-image"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=85" alt="Dentist gently caring for a patient"></div>
+        </article>
+        <div class="hero-progress" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </section>
+    <section class="clinic-intro" aria-label="About DK Dental">
+      <div class="container clinic-intro-grid">
+        <div>
+          <div class="principles">
+            <article class="principle">
+              <h2>OUR VISION</h2>
+              <p>To be a benchmark for excellent dental care, inspiring trust, confidence and smiles that last a lifetime.</p>
+            </article>
+            <article class="principle">
+              <h2>OUR MISSION</h2>
+              <p>To deliver exceptional, patient-centred care through advanced technology and personalized treatment.</p>
+            </article>
+          </div>
+          <div class="core-values">
+            <h2>CORE VALUES</h2>
+            <div class="value-list">
+              <p><strong>Patient-Centricity:</strong> Put patients’ needs, comfort, and well-being at the forefront of all decisions.</p>
+              <p><strong>Excellence:</strong> Strive for exceptional quality in dental care, services, and customer experience.</p>
+              <p><strong>Compassion:</strong> Show empathy, kindness, and understanding in all interactions.</p>
+              <p><strong>Integrity:</strong> Uphold honesty, transparency, and ethical standards in all aspects.</p>
+            </div>
+          </div>
+        </div>
+        <div class="clinic-stat-grid" aria-label="DK Dental at a glance">
+          <div class="clinic-stat"><strong>25</strong><span>Years of Trusted Services</span></div>
+          <div class="clinic-stat"><strong>9</strong><span>Locations</span></div>
+          <div class="clinic-stat"><strong>3K+</strong><span>Braces</span></div>
+          <div class="clinic-stat"><strong>3L+</strong><span>Patients</span></div>
+          <div class="clinic-stat"><strong>10K+</strong><span>Implants</span></div>
+          <div class="clinic-stat"><strong>25K+</strong><span>Root Canal Treatments</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dental-process" id="dental-process">
+      <div class="container process-grid">
+        <div class="process-copy">
+          <span class="eyebrow">Our Dental Process</span>
+          <h2>We Deliver Exceptional Care And Lasting Smiles.</h2>
+          <p>From your first consultation to your final results, we combine advanced technology with expert care. Ensuring comfort, precision, and complete patient satisfaction at every step.</p>
+          <a class="button button-primary" href="#appointment">Book Consultation</a>
+        </div>
+        <ol class="process-list" aria-label="Your dental care journey">
+          <li class="process-step">
+            <div class="process-icon">
+              <img src="https://www.srdentalzone.com/images/steps1.png" alt="Appointment checklist illustration" loading="lazy">
+              <span class="process-number" aria-hidden="true">1</span>
+            </div>
+            <div>
+              <h3>Book Your Consultation</h3>
+              <p>Begin your journey with a seamless appointment experience. Our team ensures a warm welcome and smooth onboarding.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <div class="process-icon">
+              <img src="https://www.srdentalzone.com/images/steps2.png" alt="Dental specialist illustration" loading="lazy">
+              <span class="process-number" aria-hidden="true">2</span>
+            </div>
+            <div>
+              <h3>Expert Diagnosis &amp; Guidance</h3>
+              <p>Comprehensive evaluation by experienced dental specialists. Clear insights and honest advice tailored to your needs.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <div class="process-icon">
+              <img src="https://www.srdentalzone.com/images/steps3.png" alt="Personalized dental treatment illustration" loading="lazy">
+              <span class="process-number" aria-hidden="true">3</span>
+            </div>
+            <div>
+              <h3>Personalized Treatment Plan</h3>
+              <p>A carefully crafted plan designed for your smile goals. Combining advanced technology with precision-driven care.</p>
+            </div>
+          </li>
+          <li class="process-step">
+            <div class="process-icon">
+              <img src="https://www.srdentalzone.com/images/steps4.png" alt="Confident smile illustration" loading="lazy">
+              <span class="process-number" aria-hidden="true">4</span>
+            </div>
+            <div>
+              <h3>Achieve Your Confident Smile</h3>
+              <p>Experience comfortable treatment and lasting results. Walk away with a healthy, radiant, and confident smile.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading center">
+          <h2>Our Services</h2>
+          <p>Personalized treatments using advanced technology to keep your smile healthy and confident.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3c1.6 0 2.5.7 5 .7S15 3 17 3c3 0 4.5 2.4 4.5 5.2 0 2.8-1.3 4.8-2.3 6.7-.9 1.7-1.1 5.1-3 5.1-1.4 0-1.5-2.8-1.9-4.4-.3-1.3-.8-2.1-1.3-2.1s-1 .8-1.3 2.1c-.4 1.6-.5 4.4-1.9 4.4-1.9 0-2.1-3.4-3-5.1C5.8 13 4.5 11 4.5 8.2 4.5 5.4 6 3 7 3z"/></svg></div>
+            <h3>Dental Implants</h3>
+            <p>As children, missing a few teeth might have been an endearing look. But as an adult, losing your teeth might not be something you look forward to.</p>
+            <a class="service-link" href="services.html#catalog-dental-implant">Explore service →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M5 8l7-5 7 5M7 21h10M8 12h8M9 16h6"/></svg></div>
+            <h3>Invisible Braces</h3>
+            <p>If you have suffered from crooked teeth for long enough and the idea of wearing traditional visible braces is not appealing, clear aligners may be right for you.</p>
+            <a class="service-link" href="services.html#catalog-invisible-braces">Explore service →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 9v6M12 9v6M17 9v6"/></svg></div>
+            <h3>Dentures</h3>
+            <p>A complete denture is a removable prosthesis that replaces all teeth within an arch. Some patients need only an upper denture.</p>
+            <a class="service-link" href="services.html#catalog-dentures">Explore service →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 15c2-5 14-5 16 0M6 19c3-3 9-3 12 0M12 3v4M9 5l3-2 3 2"/></svg></div>
+            <h3>Root Canal Therapy</h3>
+            <p>Root canal therapy, also known as endodontic therapy, removes infection from inside a tooth.</p>
+            <a class="service-link" href="services.html#catalog-root-canal-treatment">Explore service →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c-4 0-7 3-7 7 0 5 3 9 7 11 4-2 7-6 7-11 0-4-3-7-7-7z"/><path d="M9 11h6M12 8v6"/></svg></div>
+            <h3>Gum Therapy</h3>
+            <p>Healthy gums matter. Gum therapy can address problems that may affect your oral health and overall wellbeing.</p>
+            <a class="service-link" href="services.html#catalog-laser-gum-therapy">Explore service →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 20V8l7-5 7 5v12M9 20v-6h6v6M8 10h8"/></svg></div>
+            <h3>Dental Bridge</h3>
+            <p>If you are missing one or more teeth, your dentist may suggest a prosthetic device to fill the gap: a dental bridge.</p>
+            <a class="service-link" href="services.html#catalog-crowns-bridges">Explore service →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="appointment" id="appointment">
+      <div class="container appointment-grid">
+        <div class="appointment-copy">
+          <span class="eyebrow">Book a visit</span>
+          <h2>Ready for a healthier smile?</h2>
+          <p>Schedule your appointment and our team will confirm the most convenient time for you.</p>
+          <div class="contact-lines">
+            <div class="contact-line"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19 19 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.6 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4l2.7.6a2 2 0 0 1 1.9 2.2z"/></svg></b> +91 00000 00000</div>
+            <div class="contact-line"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></b> Monday - Saturday, 9 AM - 7 PM</div>
+          </div>
+        </div>
+        <form class="appointment-form" id="appointmentForm">
+          <div class="field">
+            <label for="name">Full Name *</label>
+            <input id="name" name="name" required placeholder="Enter your name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+91 00000 00000">
+          </div>
+          <div class="field">
+            <label for="date">Preferred Date *</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="treatment">Treatment</label>
+            <select id="treatment" name="treatment">
+              <option>General Check-up</option>
+              <option>Dental Implants</option>
+              <option>Root Canal Therapy</option>
+              <option>Clear Aligners</option>
+              <option>Teeth Whitening</option>
+              <option>Kids Dentistry</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us how we can help"></textarea>
+          </div>
+          <button class="button button-primary" type="submit">Request Appointment</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+      <div class="container">
+        <div class="section-heading center">
+          <span class="eyebrow">Patient stories</span>
+          <h2>Smiles that speak for themselves</h2>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <div class="quote">“</div>
+            <p>The team made me feel comfortable from the moment I arrived. The treatment was explained clearly and completed with great care.</p>
+            <div class="person"><div class="avatar">S</div><div><strong>Sarah M.</strong><span>Dental Implant Patient</span></div></div>
+          </article>
+          <article class="testimonial">
+            <div class="quote">“</div>
+            <p>Excellent care and a very friendly atmosphere. I had almost no waiting time, and the whole experience was completely painless.</p>
+            <div class="person"><div class="avatar">R</div><div><strong>Rajesh K.</strong><span>Root Canal Patient</span></div></div>
+          </article>
+          <article class="testimonial">
+            <div class="quote">“</div>
+            <p>DK Dental has become our family clinic. The doctors are attentive, professional and always take time to answer our questions.</p>
+            <div class="person"><div class="avatar">A</div><div><strong>Anita R.</strong><span>Family Patient</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.7 3.5c1.4 0 2.2.7 4.3.7s2.9-.7 4.3-.7c2.7 0 4.7 2.2 4.7 5.2 0 2.6-1.1 4.4-2.1 6.2-.8 1.5-1.2 5.1-3.1 5.1-1.4 0-1.6-2.3-2-4-.3-1.4-.7-2.5-1.8-2.5s-1.5 1.1-1.8 2.5c-.4 1.7-.6 4-2 4-1.9 0-2.3-3.6-3.1-5.1-1-1.8-2.1-3.6-2.1-6.2 0-3 2-5.2 4.7-5.2z"/></svg></span>DK DENTAL</a>
+          <p>Advanced dental care delivered with compassion, precision and a patient-first approach.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul><li><a href="about.html">About Us</a></li><li><a href="doctors.html">Our Clinic</a></li><li><a href="services.html#all-services">Our Services</a></li><li><a href="blogs.html">Blogs</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#appointment">Appointments</a></li></ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul><li>Pallavaram, Chennai</li><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="mailto:care@dkdental.in">care@dkdental.in</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 DK Dental. All rights reserved.</span><span>Privacy Policy · Terms of Use</span></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Thank you! Our team will contact you shortly.</div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+    const heroProgress = Array.from(document.querySelectorAll('.hero-progress span'));
+    let activeHeroSlide = 0;
+    window.setInterval(() => {
+      heroSlides[activeHeroSlide].classList.remove('is-active');
+      heroSlides[activeHeroSlide].setAttribute('aria-hidden', 'true');
+      heroProgress[activeHeroSlide].classList.remove('is-active');
+      activeHeroSlide = (activeHeroSlide + 1) % heroSlides.length;
+      heroSlides[activeHeroSlide].classList.add('is-active');
+      heroSlides[activeHeroSlide].setAttribute('aria-hidden', 'false');
+      heroProgress[activeHeroSlide].classList.add('is-active');
+    }, 5000);
+
+    const dateInput = document.getElementById('date');
+    dateInput.min = new Date().toISOString().split('T')[0];
+
+    const appointmentForm = document.getElementById('appointmentForm');
+    const toast = document.getElementById('toast');
+    appointmentForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      toast.classList.add('show');
+      appointmentForm.reset();
+      dateInput.min = new Date().toISOString().split('T')[0];
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    });
+  </script>
+</body>
+</html>
