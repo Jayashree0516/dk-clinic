@@ -138,7 +138,7 @@
         <a href="index.html#home">Home</a>
         <a href="about.html">About Us</a>
         <a href="doctors.html">Our Clinic</a>
-        <a href="services.html#all-services">Services</a>
+        <a href="services.html#all-services">Treatments</a>
         <a href="blogs.html">Blogs</a>
         <a href="contact.html#appointment">Contact Us</a>
         <a class="nav-cta" href="contact.html#appointment">
@@ -196,12 +196,12 @@
     <section class="story" id="team">
       <div class="container about-grid">
         <div class="about-image">
-          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Modern DK Dental treatment room">
+          <img id="aboutDoctorImage" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Modern DK Dental treatment room">
         </div>
         <div class="about-copy">
           <p class="eyebrow">About DK Dental</p>
-          <h1>Modern care, thoughtful service</h1>
-          <p>At DK Dental, we combine clinical expertise with a genuinely caring approach. Every visit is shaped around your comfort, clear communication and long-term oral health.</p>
+          <h1 id="aboutDoctorName">Modern care, thoughtful service</h1>
+          <p id="aboutDoctorBio">At DK Dental, we combine clinical expertise with a genuinely caring approach. Every visit is shaped around your comfort, clear communication and long-term oral health.</p>
           <div class="checks">
             <div class="check"><b>✓</b> Advanced technology</div>
             <div class="check"><b>✓</b> Experienced specialists</div>
@@ -244,8 +244,8 @@
           <h3>Quick Links</h3>
           <ul>
             <li><a href="about.html">About Us</a></li><li><a href="doctors.html">Our Clinic</a></li>
-            <li><a href="services.html#all-services">Our Services</a></li><li><a href="blogs.html">Blogs</a></li>
-            <li><a href="index.html#testimonials">Reviews</a></li><li><a href="index.html#appointment">Appointments</a></li>
+            <li><a href="services.html#all-services">Our Treatments</a></li><li><a href="blogs.html">Blogs</a></li>
+            <li><a href="index.html#testimonials">Reviews</a></li><li><a href="index.html#appointment">Appointments</a></li><li><a href="admin.html">Admin</a></li>
           </ul>
         </div>
         <div>
@@ -270,6 +270,42 @@
       navLinks.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
     }));
+      function escapeDoctorText(value) {
+        return String(value || "").replace(/[&<>"']/g, character => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[character]));
+      }
+      function renderAdminDoctors() {
+        let doctors = [];
+        try {
+          const adminData = JSON.parse(localStorage.getItem("dkDentalAdminData") || "{}");
+          doctors = Array.isArray(adminData.doctors)
+            ? adminData.doctors.filter(doctor => doctor.status === "Active")
+            : [];
+        } catch (_) {
+          doctors = [];
+        }
+        if (!doctors.length) return;
+        const doctor = doctors[0];
+        const heading = doctor.name || "Modern care, thoughtful service";
+        const bio = doctor.bio
+          || `${doctor.specialization ? doctor.specialization + ". " : ""}${doctor.qualification ? doctor.qualification + ". " : ""}${doctor.experience ? doctor.experience + " of experience." : ""}`;
+        document.getElementById("aboutDoctorName").textContent = escapeDoctorText(heading);
+        document.getElementById("aboutDoctorBio").textContent = escapeDoctorText(
+          bio || "Thoughtful, patient-focused dental care tailored to your comfort and oral health."
+        );
+        if (doctor.image) {
+          const image = document.getElementById("aboutDoctorImage");
+          image.src = doctor.image;
+          image.alt = escapeDoctorText(doctor.name ? doctor.name + " at DK Dental" : "DK Dental doctor");
+        }
+      }
+      renderAdminDoctors();
   </script>
+  <script src="public-admin-sync.js"></script>
 </body>
 </html>

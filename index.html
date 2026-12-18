@@ -169,6 +169,8 @@
     footer a { transition:color .2s; }
     footer a:hover,footer a:focus-visible { color:white; }
     .footer-bottom { min-height:54px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(255,255,255,.1); font-size:12px; }
+    .footer-admin-login { min-height:36px; padding:0 14px; display:inline-flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.25); border-radius:8px; background:rgba(255,255,255,.08); color:#fff !important; font-weight:700; }
+    .footer-admin-login:hover,.footer-admin-login:focus-visible { border-color:rgba(255,255,255,.55); background:var(--blue-600); color:#fff !important; }
 
     .toast { position:fixed; right:20px; bottom:20px; z-index:100; max-width:360px; padding:16px 18px; border-radius:10px; background:var(--blue-950); color:white; box-shadow:var(--shadow); transform:translateY(100px); opacity:0; transition:.3s; }
     .toast.show { transform:translateY(0); opacity:1; }
@@ -267,7 +269,7 @@
         <a href="about.html">About Us</a>
         <a href="doctors.html">Our Clinic</a>
         <div class="services-nav-item">
-          <a class="services-nav-link" href="services.html">Services</a>
+          <a class="services-nav-link" href="services.html">Treatments</a>
           <div class="services-mega-menu" id="servicesMegaMenu" role="group" aria-label="Dental services">
             <div class="services-mega-column">
               <a href="services.html#catalog-dental-implant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 3.5c1.5 0 2.4.7 4.5.7s3-.7 4.5-.7c2.6 0 4.5 2.2 4.5 5 0 2.7-1.2 4.6-2.2 6.4-.8 1.6-1.1 5.2-3 5.2-1.5 0-1.6-2.7-2-4.3-.3-1.3-.8-2.2-1.8-2.2s-1.5.9-1.8 2.2c-.4 1.6-.5 4.3-2 4.3-1.9 0-2.2-3.6-3-5.2C4.2 13.1 3 11.2 3 8.5c0-2.8 1.9-5 4.5-5z"/></svg>Dental Implant</a>
@@ -449,7 +451,7 @@
     <section class="services" id="services">
       <div class="container">
         <div class="section-heading center">
-          <h2>Our Services</h2>
+          <h2>Our Treatments</h2>
           <p>Personalized treatments using advanced technology to keep your smile healthy and confident.</p>
         </div>
         <div class="service-grid">
@@ -506,30 +508,69 @@
         </div>
         <form class="appointment-form" id="appointmentForm">
           <div class="field">
-            <label for="name">Full Name *</label>
-            <input id="name" name="name" required placeholder="Enter your name">
+            <label for="name">Patient Name *</label>
+            <input id="name" name="name" required placeholder="Enter patient name">
           </div>
           <div class="field">
             <label for="phone">Phone Number *</label>
             <input id="phone" name="phone" type="tel" required placeholder="+91 00000 00000">
           </div>
           <div class="field">
-            <label for="date">Preferred Date *</label>
+            <label for="treatment">Treatment *</label>
+            <select id="treatment" name="treatment" required>
+              <option value="" selected disabled>Select a treatment</option>
+              <option>General Check-up</option>
+              <option>Dental Implant</option>
+              <option>Root Canal Treatment</option>
+              <option>Maxillofacial Surgery</option>
+              <option>Tooth-Coloured Fillings</option>
+              <option>Full Mouth Rehabilitation</option>
+              <option>Crowns &amp; Bridges</option>
+              <option>Wisdom Tooth Removal</option>
+              <option>Kids Dentistry</option>
+              <option>Orthodontic Treatments</option>
+              <option>Dentures</option>
+              <option>Cosmetic Dentistry</option>
+              <option>Sleep Dentistry</option>
+              <option>Invisible Braces</option>
+              <option>Laser Gum Therapy</option>
+              <option>Smile Designing</option>
+              <option>In-house Dental Lab</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Appointment Date *</label>
             <input id="date" name="date" type="date" required>
           </div>
           <div class="field">
-            <label for="treatment">Treatment</label>
-            <select id="treatment" name="treatment">
-              <option>General Check-up</option>
-              <option>Dental Implants</option>
-              <option>Root Canal Therapy</option>
-              <option>Clear Aligners</option>
-              <option>Teeth Whitening</option>
-              <option>Kids Dentistry</option>
+            <label for="time">Appointment Time *</label>
+            <select id="time" name="time" required>
+              <option value="" selected disabled>Select a time</option>
+              <option>09:00 AM</option>
+              <option>09:30 AM</option>
+              <option>10:00 AM</option>
+              <option>10:30 AM</option>
+              <option>11:00 AM</option>
+              <option>11:30 AM</option>
+              <option>12:00 PM</option>
+              <option>12:30 PM</option>
+              <option>01:00 PM</option>
+              <option>01:30 PM</option>
+              <option>02:00 PM</option>
+              <option>02:30 PM</option>
+              <option>03:00 PM</option>
+              <option>03:30 PM</option>
+              <option>04:00 PM</option>
+              <option>04:30 PM</option>
+              <option>05:00 PM</option>
+              <option>05:30 PM</option>
+              <option>06:00 PM</option>
+              <option>06:30 PM</option>
+              <option>07:00 PM</option>
             </select>
           </div>
           <div class="field full">
-            <label for="message">Message</label>
+            <label for="message">Additional Message</label>
             <textarea id="message" name="message" placeholder="Tell us how we can help"></textarea>
           </div>
           <button class="button button-primary" type="submit">Request Appointment</button>
@@ -573,14 +614,14 @@
         </div>
         <div>
           <h3>Quick Links</h3>
-          <ul><li><a href="about.html">About Us</a></li><li><a href="doctors.html">Our Clinic</a></li><li><a href="services.html#all-services">Our Services</a></li><li><a href="blogs.html">Blogs</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#appointment">Appointments</a></li></ul>
+          <ul><li><a href="about.html">About Us</a></li><li><a href="doctors.html">Our Clinic</a></li><li><a href="services.html#all-services">Our Treatments</a></li><li><a href="blogs.html">Blogs</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#appointment">Appointments</a></li></ul>
         </div>
         <div>
           <h3>Contact</h3>
           <ul><li>Pallavaram, Chennai</li><li><a href="tel:+910000000000">+91 00000 00000</a></li><li><a href="mailto:care@dkdental.in">care@dkdental.in</a></li></ul>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 DK Dental. All rights reserved.</span><span>Privacy Policy · Terms of Use</span></div>
+      <div class="footer-bottom"><span>© 2026 DK Dental. All rights reserved.</span><span><a class="footer-admin-login" href="admin.html">Admin Login</a></span></div>
     </div>
   </footer>
 
@@ -618,11 +659,28 @@
     const toast = document.getElementById('toast');
     appointmentForm.addEventListener('submit', (event) => {
       event.preventDefault();
+      const formData = new FormData(appointmentForm);
+      try {
+        const db = JSON.parse(localStorage.getItem('dkDentalAdminData') || '{}');
+        db.appointments = Array.isArray(db.appointments) ? db.appointments : [];
+        db.appointments.push({
+          id: 'appointment-' + Date.now().toString(36).toUpperCase(),
+          patient: formData.get('name'),
+          phone: formData.get('phone'),
+          treatment: formData.get('treatment'),
+          date: formData.get('date'),
+          time: formData.get('time'),
+          status: 'Pending',
+          message: formData.get('message') || ''
+        });
+        localStorage.setItem('dkDentalAdminData', JSON.stringify(db));
+      } catch (_) {}
       toast.classList.add('show');
       appointmentForm.reset();
       dateInput.min = new Date().toISOString().split('T')[0];
       setTimeout(() => toast.classList.remove('show'), 4000);
     });
   </script>
+  <script src="public-admin-sync.js"></script>
 </body>
 </html>
